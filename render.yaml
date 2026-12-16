@@ -1,0 +1,29 @@
+databases:
+  - name: printhub-db
+    plan: free
+    databaseName: printhub
+    user: printhub
+
+services:
+  - type: web
+    name: printhub-cloud
+    runtime: docker
+    rootDir: cloud
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: printhub-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STORAGE_BACKEND
+        value: local
+      - key: LOCAL_UPLOAD_DIR
+        value: /tmp/printhub_uploads
+      - key: CLOUDFLARE_PROXIED
+        value: "false"

@@ -1,11 +1,32 @@
-<div align="center">
+# PrintHub — Cloud-Druckmanagementsystem (Render + PostgreSQL + Raspberry Pi 4B)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## Projektstruktur
 
-  <h1>Built with AI Studio</h2>
-
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+```text
+.
+├── render.yaml                     # Render Blueprint (Web Service + PostgreSQL)
+├── cloud/                          # Cloud-Webanwendung (Python FastAPI + PostgreSQL)
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── .env.example
+│   ├── migrations/001_initial.sql  # PostgreSQL-Datenbankschema (10 Tabellen)
+│   └── app/
+│       ├── main.py                 # FastAPI Server, REST API v1, Agent Polling, Security
+│       ├── config.py
+│       ├── database.py             # Connection Pool & Migrations-Runner
+│       ├── security.py             # Argon2id, TOTP 2FA, Rate Limiting, Upload-Check
+│       ├── storage.py              # Austauschbares Storage (Lokal / Cloudflare R2)
+│       ├── templates/index.html
+│       └── static/
+├── raspberry-pi-agent/             # Raspberry Pi 4B Print-Agent (Ausgehendes HTTPS)
+│   ├── agent.py                    # Polling-Dienst, Heartbeat, Reconnect, Queue-Schutz
+│   ├── printer.py                  # Epson TM-T20II ESC/POS & optional CUPS
+│   ├── api_client.py               # HTTPS-Client mit strikter TLS-Prüfung
+│   ├── config.py                   # Sichere Token-Speicherung (chmod 0600)
+│   ├── document_converter.py       # PDF, PNG, JPG, TXT, CSV, DOCX/XLSX (LibreOffice)
+│   ├── requirements.txt
+│   ├── install.sh / uninstall.sh
+│   ├── printhub-agent.service      # systemd Autostart
+│   └── README.md
+└── server.ts & src/                # Interaktive Live-Webkonsole (Vorschau auf Port 3000)
+```

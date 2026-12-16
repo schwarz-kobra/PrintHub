@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ersteinrichtung — PrintHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="card auth-card">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <span class="brand-mark">P</span>
+        <strong style="font-size: 1.125rem;">PrintHub</strong>
+      </div>
+      <h1 style="font-size: 1.25rem; margin: 0 0 6px;">Administratorpasswort festlegen</h1>
+      <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 18px;">
+        Vergeben Sie beim ersten Start ein sicheres Passwort (mindestens 8 Zeichen). Es wird gehasht in SQLite gespeichert.
+      </p>
+      {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('setup_page') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value() }}">
+        <div class="form-group">
+          <label class="form-label" for="password">Neues Administratorpasswort</label>
+          <input class="input" id="password" name="password" type="password" minlength="8" required autofocus>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirm_password">Passwort bestätigen</label>
+          <input class="input" id="confirm_password" name="confirm_password" type="password" minlength="8" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Passwort speichern &amp; starten</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

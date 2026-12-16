@@ -1,0 +1,17 @@
+[Unit]
+Description=PrintHub Raspberry Pi 4B Thermal Printer Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=lp
+WorkingDirectory=/opt/printhub-agent
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/printhub-agent/.venv/bin/python -m agent
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

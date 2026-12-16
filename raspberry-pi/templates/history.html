@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Druckverlauf{% endblock %}
+{% block heading %}Druckverlauf{% endblock %}
+
+{% block content %}
+<div id="history-banner" style="display: none;"></div>
+
+<div class="card">
+  <h2 class="card-title">Gespeicherte Druckaufträge (SQLite)</h2>
+  {% if jobs %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Datum</th>
+          <th>Uhrzeit</th>
+          <th>Dokumentname</th>
+          <th>Typ</th>
+          <th>Status</th>
+          <th>Exemplare</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+        <tr>
+          <td class="mono">{{ job.id }}</td>
+          <td class="mono">{{ job.job_date }}</td>
+          <td class="mono">{{ job.job_time }}</td>
+          <td>
+            {{ job.document_name }}
+            {% if job.error_message %}
+            <div style="font-size: 0.75rem; color: var(--status-err);">{{ job.error_message }}</div>
+            {% endif %}
+          </td>
+          <td>{{ job.job_type }}</td>
+          <td class="{% if job.status == 'Erfolgreich' %}status-ok{% else %}status-err{% endif %}">{{ job.status }}</td>
+          <td class="tabular">{{ job.copies }}</td>
+          <td style="text-align: right;">
+            <button type="button" class="btn btn-secondary" data-reprint-id="{{ job.id }}">Erneut drucken</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Es wurden noch keine Druckaufträge gespeichert.</p>
+  {% endif %}
+</div>
+{% endblock %}

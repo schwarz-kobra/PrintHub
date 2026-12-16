@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anmeldung — PrintHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="card auth-card">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <span class="brand-mark">P</span>
+        <strong style="font-size: 1.125rem;">PrintHub</strong>
+      </div>
+      <h1 style="font-size: 1.25rem; margin: 0 0 6px;">Administrator-Anmeldung</h1>
+      <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 18px;">
+        Lokaler Druckserver für Raspberry Pi 4B und Epson TM-T20II.
+      </p>
+      {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('login_page') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value() }}">
+        <div class="form-group">
+          <label class="form-label" for="password">Administratorpasswort</label>
+          <input class="input" id="password" name="password" type="password" required autofocus autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Anmelden</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

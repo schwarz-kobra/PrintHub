@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token_value() }}">
+  <title>{% block title %}PrintHub{% endblock %} — Druckserver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="{{ url_for('dashboard_page') }}" class="brand">
+        <span class="brand-mark">P</span>
+        <span>PrintHub</span>
+      </a>
+      <nav class="nav-list">
+        <a href="{{ url_for('dashboard_page') }}" class="nav-link {% if active_nav == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('print_page') }}" class="nav-link {% if active_nav == 'print' %}active{% endif %}">Text &amp; Grafik drucken</a>
+        <a href="{{ url_for('designer_page') }}" class="nav-link {% if active_nav == 'designer' %}active{% endif %}">Beleg-Designer</a>
+        <a href="{{ url_for('history_page') }}" class="nav-link {% if active_nav == 'history' %}active{% endif %}">Druckverlauf</a>
+        <a href="{{ url_for('settings_page') }}" class="nav-link {% if active_nav == 'settings' %}active{% endif %}">Einstellungen</a>
+      </nav>
+      <form method="post" action="{{ url_for('logout_action') }}" style="margin-top: 16px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token_value() }}">
+        <button type="submit" class="btn btn-secondary" style="width: 100%;">Abmelden</button>
+      </form>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary mobile-menu-btn">Menü</button>
+          <h1 class="topbar-title">{% block heading %}PrintHub{% endblock %}</h1>
+        </div>
+        <div class="mono" style="font-size: 0.8125rem; color: var(--text-muted);">{{ local_ip }}:5000</div>
+      </header>
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

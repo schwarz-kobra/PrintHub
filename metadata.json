@@ -1,0 +1,6 @@
+{
+  "name": "PrintHub",
+  "description": "Lokales Druckserver- und Thermodrucker-Management-System für Raspberry Pi 4B und Epson TM-T20II",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

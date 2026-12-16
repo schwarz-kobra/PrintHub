@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+<div id="status-banner" style="display: none;"></div>
+
+<div class="grid-4">
+  <div class="card">
+    <div class="metric-label">Druckerstatus</div>
+    <div class="metric-value {% if printer.status == 'Online' %}status-ok{% elif printer.status == 'Fehler' %}status-err{% else %}status-warn{% endif %}">
+      {{ printer.status }}
+    </div>
+    <div class="metric-sub">{{ printer.detail }}</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label">Drucker &amp; Verbindung</div>
+    <div class="metric-value" style="font-size: 1.15rem;">{{ printer.model }}</div>
+    <div class="metric-sub mono">{{ printer.connection }} · {{ printer.vendor_id }}:{{ printer.product_id }}</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label">Gedruckte Belege</div>
+    <div class="metric-value tabular">{{ total_printed }}</div>
+    <div class="metric-sub">Erfolgreiche Exemplare gesamt</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label">Raspberry Pi 4B</div>
+    <div class="metric-value tabular">CPU {{ metrics.cpu_percent }}% · RAM {{ metrics.ram_percent }}%</div>
+    <div class="metric-sub tabular">
+      {{ metrics.ram_used_mb }} / {{ metrics.ram_total_mb }} MB
+      {% if metrics.cpu_temp_c %} · {{ metrics.cpu_temp_c }} °C{% endif %}
+      · Laufzeit {{ metrics.uptime }}
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2 class="card-title">Schnellzugriff</h2>
+    <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 16px;">
+      Testen Sie die USB-Verbindung zum Epson TM-T20II oder starten Sie direkt einen Druckauftrag.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <button type="button" id="btn-test-print" class="btn btn-primary">Testseite drucken</button>
+      <a href="{{ url_for('designer_page') }}" class="btn btn-secondary" style="text-decoration: none;">Beleg-Designer öffnen</a>
+      <a href="{{ url_for('print_page') }}" class="btn btn-secondary" style="text-decoration: none;">Freien Text drucken</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Systemstatus</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.875rem;">
+      <div><span style="color: var(--text-muted);">Hostname:</span> <span class="mono">{{ metrics.hostname }}</span></div>
+      <div><span style="color: var(--text-muted);">Lokale IP:</span> <span class="mono">{{ metrics.local_ip }}</span></div>
+      <div><span style="color: var(--text-muted);">Speicher:</span> <span class="tabular">{{ metrics.disk_percent }}% belegt</span></div>
+      <div><span style="color: var(--text-muted);">Gerätepfad:</span> <span class="mono">{{ printer.device_path }}</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+  <h2 class="card-title">Letzte Druckaufträge</h2>
+  {% if recent_jobs %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Datum</th>
+          <th>Uhrzeit</th>
+          <th>Dokument</th>
+          <th>Status</th>
+          <th>Exemplare</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in recent_jobs %}
+        <tr>
+          <td class="mono">{{ job.job_date }}</td>
+          <td class="mono">{{ job.job_time }}</td>
+          <td>{{ job.document_name }}</td>
+          <td class="{% if job.status == 'Erfolgreich' %}status-ok{% else %}status-err{% endif %}">{{ job.status }}</td>
+          <td class="tabular">{{ job.copies }}</td>
+          <td style="text-align: right;">
+            <button type="button" class="btn btn-secondary" data-reprint-id="{{ job.id }}">Erneut drucken</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Noch keine Druckaufträge vorhanden.</p>
+  {% endif %}
+</div>
+{% endblock %}
